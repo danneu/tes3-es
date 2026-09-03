@@ -21,9 +21,14 @@ import os
 import re
 import shutil
 import sys
+from collections.abc import Iterator
+from typing import Any
+
+# A record is a decoded tes3conv JSON object; only "type" and "id" are used here.
+Record = dict[str, Any]
 
 # Record types that are grouped with the preceding record of another type.
-FOLLOWS = {
+FOLLOWS: dict[str, str] = {
     "PathGrid": "Cell",
     "DialogueInfo": "Dialogue",
 }
@@ -31,35 +36,35 @@ FOLLOWS = {
 _UNSAFE = re.compile(r"[^A-Za-z0-9._-]+")
 
 
-def safe_name(s):
+def safe_name(s: str) -> str:
     s = _UNSAFE.sub("_", s).strip("_")
     return s[:60] or "_"
 
 
-def dump(obj, path):
+def dump(obj: Any, path: str) -> None:
     with open(path, "w", encoding="utf-8") as f:
         json.dump(obj, f, indent=2, ensure_ascii=False)
         f.write("\n")
 
 
-def load(path):
+def load(path: str) -> Any:
     with open(path, encoding="utf-8") as f:
         return json.load(f)
 
 
-def group_key(rec):
+def group_key(rec: Record) -> str:
     t = rec["type"]
     return FOLLOWS.get(t, t)
 
 
-def split(src, out_dir):
+def split(src: str, out_dir: str) -> None:
     records = load(src)
     if os.path.isdir(out_dir):
         shutil.rmtree(out_dir)
     os.makedirs(out_dir)
 
     # Break the stream into runs of the same group key, in order.
-    runs = []
+    runs: list[tuple[str, list[Record]]] = []
     for rec in records:
         key = group_key(rec)
         if runs and runs[-1][0] == key:
@@ -67,7 +72,7 @@ def split(src, out_dir):
         else:
             runs.append((key, [rec]))
 
-    seen = {}
+    seen: dict[str, int] = {}
     for n, (key, recs) in enumerate(runs):
         seen[key] = seen.get(key, 0) + 1
         if seen[key] > 1:
@@ -77,7 +82,7 @@ def split(src, out_dir):
         if key == "Dialogue":
             topic_dir = os.path.join(out_dir, prefix)
             os.makedirs(topic_dir)
-            topics = []
+            topics: list[list[Record]] = []
             for rec in recs:
                 if rec["type"] == "Dialogue":
                     topics.append([rec])
@@ -92,7 +97,7 @@ def split(src, out_dir):
             dump(recs, os.path.join(out_dir, prefix + ".json"))
 
 
-def json_files(in_dir):
+def json_files(in_dir: str) -> Iterator[str]:
     """Paths of the record files under in_dir, in record order."""
     for entry in sorted(os.listdir(in_dir)):
         path = os.path.join(in_dir, entry)
@@ -104,7 +109,7 @@ def json_files(in_dir):
             yield path
 
 
-def join(in_dir, dst):
+def join(in_dir: str, dst: str) -> None:
     # Every file split() wrote is a JSON array of records, so the join is a
     # textual concatenation of their contents: parsing and re-serializing the
     # whole plugin costs seconds, splicing the text costs a fraction of one.
@@ -126,7 +131,7 @@ def join(in_dir, dst):
         out.write("\n]\n")
 
 
-def main(argv):
+def main(argv: list[str]) -> None:
     if len(argv) != 4 or argv[1] not in ("split", "join"):
         sys.exit(__doc__)
     if argv[1] == "split":
