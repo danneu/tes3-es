@@ -34,6 +34,17 @@ The `NN_` and `SSSS_` prefixes preserve record order. Do not rename files.
     just build       # src/ -> out/*.esp, and copies to $OPENMW_DATA if set
     just check       # tes3cmd diff of out/ against a normalized original/
 
+## Consistency tools
+
+    just align                # tmp/aligned.tsv: English vs Spanish, one row per field
+    just glossary-candidates  # English names with more than one Spanish rendering
+    just lint                 # records that disagree with glossary.tsv
+
+`align` needs the English masters; it reads them from `$MW_DATA`, which
+defaults to the GOG install path in the justfile. `glossary.tsv` holds the
+decided terms (format documented in `scripts/glossary.py`), and
+`GUIDELINES.md` the style conventions.
+
 ## OpenMW setup
 
 openmw.cfg (on macOS `~/Library/Preferences/openmw/openmw.cfg`) points at

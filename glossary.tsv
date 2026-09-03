@@ -1,0 +1,119 @@
+# Translation glossary: English -> Castilian Spanish canonical forms.
+#
+# Format: TSV, four columns, one entry per line. Lines starting with `#` are
+# comments. Consumed by scripts/glossary.py (see its docstring).
+#
+#   1. en       English term as it appears in a record `name` or faction
+#               rank name. Matched whole-word and case-insensitively against
+#               the English side of the aligned table.
+#   2. es       The canonical Spanish rendering. Item names use Title Case,
+#               which is the dominant pattern in the existing translation.
+#   3. variants `|`-separated list of other Spanish forms that are also
+#               accepted, so the checker does not flag them: gendered NPC
+#               forms, genuine sense splits by record type, and records
+#               whose English name is wrong upstream.
+#   4. notes    Short English note explaining the choice or the variants.
+#
+# Matching folds accents and case, so a missing accent (Caliz for Cáliz) or a
+# capitalisation slip is NOT reported by this file; those are listed in
+# tmp/glossary-report.md instead.
+#
+Ancient Chest	Cofre Antiguo		Follows Chest -> Cofre; Arcon/Baul forms dropped.
+Ancient, rusted Daedric Key	Antigua Llave Daédrica Oxidada		Title Case, like other unique keys.
+Assassin	Asesino	Asesino a Sueldo|Asesinos|Asesina|Asesinas	Asesino a Sueldo is the Class; rest are plurals. DB rank untranslated.
+Associate	Afiliado	Afiliados|Asociado|Asociados	Guild rank; Asociado (Morag Tong) tolerated, Afiliado preferred.
+Auriel's Bow	Arco de Auriel		Literal; the "de Ébano" form adds a material not in the name.
+Basket	Cesto		Majority; Cesta/Canasta dropped.
+Black Lichen	Liquen Negro		Same for the plant Container and the Ingredient.
+Bloodworm Helm	Casco de Sangre de Gusano		Helm -> Casco; form used by the live record.
+Bonewalker	Muerto Viviente	Muerto Viviente Mayor	Variant is the summoned Greater Bonewalker.
+Cell Door	Puerta de Celda		Generic, not "de la Celda".
+Centurion Sphere	Centurión Esfera		Head noun stays Centurión, as in Centurion Spider.
+Centurion Spider	Centurión Araña		Head noun stays Centurión; minority form chosen for consistency.
+Chest	Cofre	Cómoda|Cofres|Pecho	Cofre over Baúl/Arcón; Cómoda = drawers, Pecho = the body sense.
+Chest of Drawers	Cómoda		"Cofre de cajone" is a typo, see report.
+Chitin Arrow	Flecha de Quitina		Quitina is the standard Spanish term for chitin.
+Cloth Sack	Saco de Tela		"Saco de Ropas" mistakes cloth for clothes.
+Clerk	Escribano	Funcionario|Escribanos|Funcionarios	Variant kept for the Census and Excise civil-service rank.
+Comberry	Baya	Bayal|Bayas	Bayal is the plant Container; Baya the Ingredient.
+Common Pants	Pantalones Normales		Common -> Normal across all common clothing.
+Common Robe	Túnica Normal		Common -> Normal across all common clothing.
+Common Shirt	Camisa Normal		Common -> Normal across all common clothing.
+Common Shoes	Zapatos Normales		Minority form; chosen so Common -> Normal is uniform.
+Common Skirt	Falda Normal		Common -> Normal across all common clothing.
+Crate	Caja		Cajón/Arcón are one-off slips.
+Cuirass of the Savior's Hide	Coraza de la Piel del Salvador		With the article; reads better in Castilian.
+Cup	Taza	Copa	Copa kept for Silverware Cup; Goblet is Cáliz, Mug is Jarra.
+Cupboard	Aparador		Majority; Alacena dropped.
+Dart of Judgment	Dardo del Juicio		Dart -> Dardo; Saeta is reserved for bolts.
+Dead Adventurer	Aventurero Muerto	Aventurera Muerta	Gendered NPC pair.
+Dead Hero	Héroe Muerto	Heroína Muerta	Gendered pair; existing "Heroina" lacks its accent, see report.
+Dead Smuggler	Contrabandista Muerto	Contrabandista Muerta	Gendered NPC pair.
+Diamond	Diamante	Veta de Diamantes|Diamantes	Veta de Diamantes is the mineable rock Container.
+Dwemer Mug	Jarra Dwemer		Mug -> Jarra; Cup -> Taza; Pitcher -> Jarro.
+Ebony Mail	Cota de Malla de Ébano		Mail -> Cota de Malla; "Arnés" is a harness.
+Eleidon's Ward	Protección de Eleidon		Clearer than "Custodia" for a warding shield.
+Expensive Shirt	Camisa Cara	Falda Cara	Variant is expensive_skirt_03, whose English name is wrong.
+Flamebolt	Llamarada	Saeta de Fuego	Spell is Llamarada; the Weapon of the same name is a bolt.
+Frostguard Robe	Túnica de Resistencia: Hielo		Matches the other -guard robes ("de Resistencia: X").
+Goblet	Cáliz	Cálices|Copa	"Caliz" is missing its accent, see report; Copa ok in prose.
+Goldbrand	Marca Dorada		"Estigma" (stigma) misreads brand.
+Golden Saint	Santo Dorado		Majority; "Santo de Oro" dropped.
+Green Lichen	Liquen Verde		Same for the plant Container and the Ingredient.
+Hand of Dagoth	Mano de Dagoth	Mano de Azura	Variant is spell id "hand of azura", whose English name is wrong.
+Heavy Dwemer Door	Puerta Dwemer Pesada		Ethnic adjective first, then the qualifier.
+Helm of Oreyn Bearclaw	Casco de Oreyn Garra-de-Oso		Helm -> Casco.
+Her Hand's Greaves	Canilleras de Sus Manos		Plural, like all other greaves.
+Hlervu Locket	Medallón de Hlervu		Medallón over the Latin-American-leaning "Dije".
+Imperial Silver Helm	Casco Imperial de Plata		Helm -> Casco.
+Jug	Bombona	Jarra	Botella is a bottle; dialogue calls a jug of sujamma a jarra.
+Lame Corprus	Cojitranco Corprus		English name has a stray trailing space.
+Lantern	Farol		Head noun added: both lantern compounds resolve to Farol.
+Large Chest	Cofre Grande		Follows Chest -> Cofre.
+Lord's Mail	Coraza del Señor		Translates Lord; cuirass slot, so Coraza.
+Masterful Red Wisdom	Saber Rojo Magistral		"Majistral" is a typo, see report.
+Novice	Novicio	Novato|Novicios|Novatos	Novicio for religious ranks, Novato for secular guild ranks.
+Old Chest	Cofre Viejo		Follows Chest -> Cofre.
+Ornate Dwemer Bowl	Cuenco Dwemer Decorado		Ornate -> Decorado throughout.
+Ornate Dwemer Chest	Cofre Dwemer Decorado		Ornate -> Decorado; Chest -> Cofre.
+Ornate Dwemer Goblet	Cáliz Dwemer Decorado		Ornate -> Decorado; Goblet -> Cáliz.
+Ornate Dwemer Pitcher	Jarro Dwemer Decorado		Ornate -> Decorado; Pitcher -> Jarro.
+Paper Lantern	Farol de Papel		Lantern -> Farol, not Linterna (a torch/flashlight).
+Peach Glass Pot	Vasija de Cristal Marrón		Pot -> Vasija; colour kept as in both existing forms.
+Pitcher	Jarro		Jarro for pitchers, Jarra for mugs, Taza for cups.
+Poison	Veneno	Ponzoña|Venenos|Venenoso|Venenosa|Envenenar|Envenenado|Envenenada|Envenenamiento|Ponzoñoso	Ponzoña is the Ingredient; the rest are Spanish inflections.
+Raw Ebony	Ébano en Bruto	Veta de Ébano	Variant is the mineable rock Container (ore vein).
+Raw Glass	Vidrio en Bruto	Veta de Vidrio	Variant is the mineable rock Container (ore vein).
+Redware Bowl	Cuenco de Barro Rojo		Bowl -> Cuenco; Redware -> Barro Rojo.
+Redware Pot	Vasija de Barro Rojo		Pot -> Vasija; Redware -> Barro Rojo.
+Resist Fire	Resistir el Fuego	Resistencia al Fuego	Keeps the article, like Resist Cold/Frost; prose uses Resistencia.
+Rowboat	Bote de Remos		Title Case like other Activator names.
+Salyn Sarethi's Chest	Cofre de Salyn Sarethi		Follows Chest -> Cofre; neither existing form did.
+Silver Flameskewer	Espiga de Plata Abrasadora	Espiga de Plata de Esquirlas	Variant is "silver shardskewer", whose English name is wrong.
+Silver Staff	Bastón de Plata	Bastón del Alba de Plata	Variant is silver_staff_dawn_uniq, whose English name is wrong.
+Silverware Cup	Copa de Plata		Silverware set piece; keeps Copa rather than Taza.
+Simple Key	Llave Sencilla		Majority; "Simple" is a false friend here.
+Skull Crusher	Rompecráneos		Matches the Rompehechizos compounding pattern.
+Small Chest	Cofre Pequeño		Follows Chest -> Cofre.
+Smith	Herrero	Herrería	Variant is the shop-sign Activator (the smithy, not the smith).
+Soul Ring	Anillo del Alma		With the article.
+Spear of Bitter Mercy	Lanza de la Amarga Piedad		Adjective before noun, as in the English.
+Spell Breaker	Rompehechizos		Compound form, like Rompecráneos.
+Staff of Hasedoki	Bastón de Hasedoki		Staff -> Bastón throughout.
+Staff of Magnus	Bastón de Magnus		Staff -> Bastón throughout.
+Steam Centurion	Centurión de Vapor		Head noun stays Centurión.
+Surpassing Sunlight	Luz del Sol Insuperable	Tiro Insuperable	Variant is "surpassing sureflight", whose English name is wrong.
+Ten Pace Boots	Botas de Diez Pasos		Without the article, closer to the English.
+The Horror of Castle Xyr	El Horror del Castillo Xyr		Book titles use Title Case.
+Travel Lantern	Farol de Viaje		Lantern -> Farol, not Linterna.
+Twin Lamps	Lámparas Gemelas	Lámpara Gemela	Singular variant is the rank held by one member.
+Umbra Sword	Espada de Umbra		Umbra is a name, so "de Umbra".
+Vampire	Vampiro	Vampiresa|Vampiros|Vampiresas|Vampira|Vampiras|Vampírico|Vampírica|Vampirismo	Gendered pair; the rest are plural/adjective forms.
+Viperbolt	Rayo de Víbora	Saeta de Víbora	Spell is Rayo; the Weapon of the same name is a bolt.
+Warlock	Brujo	Brujos	Hechicero is already the Sorcerer class; plural tolerated.
+Warlock's Ring	Anillo del Brujo		Warlock -> Brujo; do not leave "Warlock" untranslated.
+Werewolf	Hombre lobo	Hombres lobo|Licántropo|Licántropos	Castilian spelling, unhyphenated; Hombre-Lobo should be fixed.
+Wild Durzog	Durzog Salvaje		Salvaje for wild animals; Silvestre is for plants.
+Wooden Barrel	Barril de Madera		Title Case.
+Wooden Chest	Cofre de Madera		Follows Chest -> Cofre.
+Worshipper	Devoto	Devota|Devotos|Devotas|Adorador|Adoradora|Adoradores	Gendered pair; Adorador is how dialogue says it.

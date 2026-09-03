@@ -67,5 +67,26 @@ check:
 find phrase:
     grep -rn --include='*.json' -i -- "{{phrase}}" src
 
+# Directory holding the English Morrowind.esm / Tribunal.esm / Bloodmoon.esm
+export MW_DATA := env_var_or_default("MW_DATA", "/Users/dan/Documents/ThElderScr3IIMoMorrowindGOTYGOG/Data Files")
+
+# Build tmp/aligned.tsv: English vs Spanish text, one row per field
+align:
+    mkdir -p "{{tmp}}/en"
+    for esm in Morrowind Tribunal Bloodmoon; do \
+        "{{tes3conv}}" "$MW_DATA/$esm.esm" "{{tmp}}/en/$esm.json"; \
+    done
+    python3 scripts/align.py "{{tmp}}/aligned.tsv" \
+        --en "{{tmp}}/en/Morrowind.json" "{{tmp}}/en/Tribunal.json" "{{tmp}}/en/Bloodmoon.json" \
+        --es src/*/
+
+# List English names with more than one Spanish rendering (glossary candidates)
+glossary-candidates: align
+    python3 scripts/glossary.py candidates "{{tmp}}/aligned.tsv"
+
+# Report Spanish text that diverges from glossary.tsv
+lint: align
+    python3 scripts/glossary.py check glossary.tsv "{{tmp}}/aligned.tsv"
+
 clean:
     rm -rf "{{tmp}}" out
