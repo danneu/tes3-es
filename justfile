@@ -37,6 +37,10 @@ unpack:
 # Join src/<plugin>/ back into out/<plugin>.esp and install to $OPENMW_DATA
 build:
     mkdir -p "{{tmp}}" out
+    # tes3conv keeps a numbered backup (name.000.esp) when it overwrites an
+    # existing output; clear out/ so those do not pile up and get picked up
+    # by the out/*.esp globs below and in `check`.
+    rm -f out/*.esp
     for dir in src/*/; do \
         name=$(basename "$dir"); \
         echo "build: $name"; \

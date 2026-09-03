@@ -92,17 +92,38 @@ def split(src, out_dir):
             dump(recs, os.path.join(out_dir, prefix + ".json"))
 
 
-def join(in_dir, dst):
-    records = []
+def json_files(in_dir):
+    """Paths of the record files under in_dir, in record order."""
     for entry in sorted(os.listdir(in_dir)):
         path = os.path.join(in_dir, entry)
         if os.path.isdir(path):
             for topic in sorted(os.listdir(path)):
                 if topic.endswith(".json"):
-                    records.extend(load(os.path.join(path, topic)))
+                    yield os.path.join(path, topic)
         elif entry.endswith(".json"):
-            records.extend(load(path))
-    dump(records, dst)
+            yield path
+
+
+def join(in_dir, dst):
+    # Every file split() wrote is a JSON array of records, so the join is a
+    # textual concatenation of their contents: parsing and re-serializing the
+    # whole plugin costs seconds, splicing the text costs a fraction of one.
+    with open(dst, "w", encoding="utf-8") as out:
+        out.write("[\n")
+        first = True
+        for path in json_files(in_dir):
+            with open(path, encoding="utf-8") as f:
+                body = f.read().strip()
+            if not (body.startswith("[") and body.endswith("]")):
+                sys.exit(f"join: {path} is not a JSON array")
+            body = body[1:-1].strip()
+            if not body:
+                continue
+            if not first:
+                out.write(",\n")
+            out.write(body)
+            first = False
+        out.write("\n]\n")
 
 
 def main(argv):
